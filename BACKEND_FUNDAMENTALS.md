@@ -238,17 +238,17 @@ VMs require a heavy, full "Guest OS" for every single app. Docker shares the Hos
 
 ```mermaid
 flowchart TD
-    subgraph Virtual Machines (Heavy)
-        VM_HW[Hardware] --> Hypervisor
-        Hypervisor --> VM1[Guest OS (Linux) + App A]
-        Hypervisor --> VM2[Guest OS (Windows) + App B]
+    subgraph VM ["Virtual Machines (Heavy)"]
+        VM_HW["Hardware"] --> Hypervisor["Hypervisor"]
+        Hypervisor --> VM1["Guest OS (Linux) + App A"]
+        Hypervisor --> VM2["Guest OS (Windows) + App B"]
     end
 
-    subgraph Docker Containers (Lightweight)
-        D_HW[Hardware] --> HostOS[Host OS Kernel]
-        HostOS --> DockerDaemon[Docker Daemon]
-        DockerDaemon --> C1[Container: App A + Bin/Libs]
-        DockerDaemon --> C2[Container: App B + Bin/Libs]
+    subgraph Docker ["Docker Containers (Lightweight)"]
+        D_HW["Hardware"] --> HostOS["Host OS Kernel"]
+        HostOS --> DockerDaemon["Docker Daemon"]
+        DockerDaemon --> C1["Container: App A + Bin/Libs"]
+        DockerDaemon --> C2["Container: App B + Bin/Libs"]
     end
 ```
 
@@ -268,30 +268,30 @@ Kubernetes splits servers into two types: The **Control Plane** (The Brain) and 
 
 ```mermaid
 flowchart TD
-    subgraph Control Plane (The Brain)
-        API[API Server: The Front Door]
-        ETCD[etcd: The Database / Brain Memory]
-        Sched[Scheduler: Assigns Pods to Nodes]
-        CM[Controller Manager: Monitors state]
+    subgraph ControlPlane ["Control Plane (The Brain)"]
+        API["API Server: The Front Door"]
+        ETCD["etcd: The Database / Brain Memory"]
+        Sched["Scheduler: Assigns Pods to Nodes"]
+        CM["Controller Manager: Monitors state"]
         
         API <--> ETCD
         API <--> Sched
         API <--> CM
     end
     
-    subgraph Worker Node 1 (The Muscle)
-        Kubelet1[Kubelet: Talks to Brain]
-        Proxy1[Kube-Proxy: Networking]
-        PodA[Pod: Docker Container A]
-        PodB[Pod: Docker Container B]
+    subgraph Worker1 ["Worker Node 1 (The Muscle)"]
+        Kubelet1["Kubelet: Talks to Brain"]
+        Proxy1["Kube-Proxy: Networking"]
+        PodA["Pod: Docker Container A"]
+        PodB["Pod: Docker Container B"]
         Kubelet1 --> PodA
         Kubelet1 --> PodB
     end
 
-    subgraph Worker Node 2 (The Muscle)
-        Kubelet2[Kubelet: Talks to Brain]
-        Proxy2[Kube-Proxy: Networking]
-        PodC[Pod: Docker Container C]
+    subgraph Worker2 ["Worker Node 2 (The Muscle)"]
+        Kubelet2["Kubelet: Talks to Brain"]
+        Proxy2["Kube-Proxy: Networking"]
+        PodC["Pod: Docker Container C"]
         Kubelet2 --> PodC
     end
     

@@ -10,34 +10,34 @@ This document comprehensively breaks down the **6 primary layers** of a modern w
 
 ```mermaid
 flowchart TD
-    subgraph 1. Client Layer (Frontend)
-        Web[Web Browser - React/Angular]
-        Mobile[Mobile App - iOS/Android]
+    subgraph ClientLayer ["1. Client Layer (Frontend)"]
+        Web["Web Browser - React/Angular"]
+        Mobile["Mobile App - iOS/Android"]
     end
 
-    subgraph 2. Network & Edge Layer
-        CDN[CDN - Cloudflare]
-        DNS[DNS - Route 53]
-        WAF[Web App Firewall]
-        LB[Load Balancer]
-        Gateway[API Gateway]
+    subgraph EdgeLayer ["2. Network & Edge Layer"]
+        CDN["CDN - Cloudflare"]
+        DNS["DNS - Route 53"]
+        WAF["Web App Firewall"]
+        LB["Load Balancer"]
+        Gateway["API Gateway"]
     end
 
-    subgraph 3. Application Layer (Backend)
-        Controller[Controllers / Routers]
-        Service[Business Logic / Services]
-        Repo[Data Access / Repositories]
+    subgraph AppLayer ["3. Application Layer (Backend)"]
+        Controller["Controllers / Routers"]
+        Service["Business Logic / Services"]
+        Repo["Data Access / Repositories"]
     end
 
-    subgraph 4. Data Layer (Persistence)
-        Cache[(Redis Cache)]
-        SQL[(Relational DB - PostgreSQL)]
-        S3[Object Storage - AWS S3]
+    subgraph DataLayer ["4. Data Layer (Persistence)"]
+        Cache[("Redis Cache")]
+        SQL[("Relational DB - PostgreSQL")]
+        S3["Object Storage - AWS S3"]
     end
 
-    subgraph 5. Asynchronous Layer
-        Kafka{Message Broker - Kafka}
-        Worker[Background Workers]
+    subgraph AsyncLayer ["5. Asynchronous Layer"]
+        Kafka{"Message Broker - Kafka"}
+        Worker["Background Workers"]
     end
 
     %% Connections
