@@ -190,6 +190,8 @@ AWS's **NoSQL key-value / document database**. Single-digit millisecond reads at
 *   Used for **caching** (Spring's `@Cacheable`), **rate limiting** (our API Gateway token bucket), and **distributed locks**.
 *   **Why you care:** You decide *what* to cache and the **TTL** (time-to-live). Stale cache data is a classic bug source.
 
+> 📘 **Deep dive:** See [CACHING_IN_MICROSERVICES_GUIDE.md](./CACHING_IN_MICROSERVICES_GUIDE.md) for local vs distributed caching, Cache-Aside / Write-Through / Write-Behind patterns, Kafka-driven cache invalidation, Stampede/Penetration defenses, Spring Boot + Redis code, and ElastiCache architecture.
+
 ### 6.4 S3 (Simple Storage Service) — ✅ Core BE
 **Object storage for files.** Infinitely scalable, extremely durable (99.999999999%, "11 nines").
 *   **Bucket:** A top-level container (e.g., `tfs-payment-receipts`).
