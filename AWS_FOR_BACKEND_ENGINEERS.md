@@ -111,6 +111,8 @@ A **virtual server** you rent by the hour. You pick the CPU/RAM size, OS, and yo
 *   **What you do (✅):** Read your service's Kubernetes YAML (replicas, CPU/memory limits, env vars, health checks), run `kubectl logs` / `kubectl describe pod`, understand restarts and `OOMKilled`.
 *   **What you don't do (❌):** Create the cluster, upgrade Kubernetes versions, manage nodes.
 
+> 📘 **Deep dive:** See [KUBERNETES_AND_EKS_GUIDE.md](./KUBERNETES_AND_EKS_GUIDE.md) for full Kubernetes internal architecture, core objects, health probes, autoscaling, Amazon EKS on AWS, and a `kubectl` triage playbook.
+
 ### 4.3 ECS & Fargate — 🟡 Good to know
 *   **ECS:** AWS's own simpler alternative to Kubernetes for running containers.
 *   **Fargate:** "Serverless containers" — you give AWS a Docker image, and it runs it without you managing any EC2 servers.
