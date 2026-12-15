@@ -480,6 +480,13 @@
                     3. <strong>Java Interop:</strong> Can directly call Java helper classes inside a <code>.feature</code> file to query a database (JDBC), consume/verify Kafka topics (including DLQ), or generate auth tokens.<br>
                     4. <strong>Parallel Execution &amp; Mocks:</strong> Runs tests in parallel via JUnit 5, generates HTML reports out of the box, and spins up lightweight mock servers (<code>karate-netty</code>) to isolate a single microservice from downstream dependencies.
                 </div></details>
+                <details class="qa-item"><summary>25e. How does Karate work internally, and what is the difference between call, callonce, and callSingle? <span class="priority high">High</span></summary><div class="answer-content">
+                    <strong>Internal Architecture:</strong> Maven triggers JUnit 5 → Karate's parallel <code>Runner</code> spawns worker threads → loads <code>karate-config.js</code> (using <code>-Dkarate.env</code>) → parses <code>.feature</code> files natively (no Cucumber engine) → evaluates expressions via an embedded <strong>GraalVM JS runtime</strong> (no Node.js needed) → executes HTTP calls, deep JSON fuzzy matching, or <code>Java.type()</code> interop calls → outputs standalone HTML &amp; JUnit XML reports.<br><br>
+                    <strong>Reusing helper features:</strong><br>
+                    • <code>karate.call()</code>: Runs every time the step executes (e.g., creating fresh test data per scenario).<br>
+                    • <code>karate.callonce()</code>: Runs once per <code>.feature</code> file (in <code>Background:</code>).<br>
+                    • <code>karate.callSingle()</code>: Runs <strong>once for the entire JVM suite</strong> across all parallel threads — ideal for fetching a shared OAuth/Cognito JWT token so you don't spam the auth server.
+                </div></details>
                 
                 <!-- Senior/Advanced Level (26-30) -->
                 <details class="qa-item"><summary>26. Outbox Pattern? <span class="priority high">Senior</span></summary><div class="answer-content">Solves the "Dual Write" problem. Instead of saving to DB and sending a Kafka message (which can fail midway), you save the data AND an "Event" to a local DB `outbox` table in one ACID transaction. A background process (like Debezium) then reads the outbox and publishes to Kafka.</div></details>
