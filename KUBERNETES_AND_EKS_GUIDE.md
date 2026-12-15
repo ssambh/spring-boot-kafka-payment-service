@@ -12,6 +12,63 @@ This guide explains how **Kubernetes (K8s)** works under the hood, how its compo
 
 ---
 
+## 0. Start Here: What Is Kubernetes? (Beginner's Glossary) — ✅ Core BE
+
+If you have **never heard of Kubernetes before**, read this section first so every term in the rest of the guide makes immediate sense.
+
+### What is Kubernetes in plain English?
+First, remember **Docker**: Docker packages your Spring Boot app (code + Java runtime + libraries) into a self-contained box called a **Container** so it runs the exact same way everywhere.
+
+Now imagine you are Toyota Financial Services and you need to run **500 containers** across **50 servers**, 24/7, with zero downtime. You can't start and restart them by hand.
+
+**Kubernetes** (often shortened to **K8s** — the letter `K`, 8 letters `ubernete`, and `s`) is an **automated cluster manager (orchestrator)** for containers. You tell Kubernetes *"keep 3 copies of `payment-service` running at all times,"* and Kubernetes automatically places them on servers, routes traffic to them, scales them up when traffic spikes, and replaces them if they crash.
+
+### How the Pieces Fit Inside Each Other
+
+```mermaid
+flowchart TD
+    subgraph Cluster ["Kubernetes Cluster (The Entire Fleet of Servers)"]
+        CP["Control Plane (The Brain: decides what runs where)"]
+        subgraph Node1 ["Worker Node 1 (An EC2 Server)"]
+            subgraph Pod1 ["Pod (Smallest K8s Unit - Gets 1 IP)"]
+                C1["Container (Your Running payment-service App)"]
+            end
+        end
+        subgraph Node2 ["Worker Node 2 (Another EC2 Server)"]
+            subgraph Pod2 ["Pod"]
+                C2["Container (2nd Copy of payment-service)"]
+            end
+        end
+        CP -.->|"Manages & Schedules"| Node1
+        CP -.->|"Manages & Schedules"| Node2
+    end
+```
+
+### Plain-English Glossary of Every Term Used in This Guide
+
+| Term | Plain-English Meaning | Everyday Analogy |
+|---|---|---|
+| **Image** | A packaged, read-only blueprint of your app (code + Java + OS libs) built by Docker and stored in a registry (like AWS ECR). | A recipe |
+| **Container** | A live, running instance of a Docker Image. | A cooked meal made from the recipe |
+| **Cluster** | The complete Kubernetes system: the Brain (Control Plane) plus all the servers (Worker Nodes) working together as one unit. | An entire shipping port |
+| **Control Plane** | The "Brain" of Kubernetes. It doesn't run your business apps; it decides which server gets which container and fixes crashes. | The Air Traffic Control Tower |
+| **Worker Node (Node)** | A physical or cloud server (an **EC2** machine in AWS) that provides CPU and RAM to actually run your containers. | A cargo ship carrying containers |
+| **Pod** | The **smallest unit** Kubernetes creates and manages. Usually a lightweight wrapper around **1 running container** of your app, giving it an IP address and shared storage. | A lunchbox holding the meal, with a delivery address sticker |
+| **Deployment** | A rule you give Kubernetes saying *"run 3 replicas of `payment-service:v2` and upgrade them smoothly with zero downtime."* | A restaurant manager ensuring 3 chefs are always on shift |
+| **ReplicaSet** | The helper created by a Deployment whose only job is keeping the exact count of Pods alive (e.g., if 1 dies, create a new one). | The shift attendance tracker |
+| **Service** | A **single permanent DNS name and internal IP** (like `http://payment-service`) that spreads traffic across Pods whose IPs keep changing. | A company's main phone number forwarding to available agents |
+| **Ingress** | An HTTP traffic router at the edge of the cluster that sends `/payments` to `payment-service` and `/loans` to `loan-service`. | A building lobby receptionist directing visitors to the right floor |
+| **Namespace** | A virtual folder inside a cluster used to separate teams or environments (e.g., `payments-dev` vs `payments-prod`). | Separate office suites inside one building |
+| **ConfigMap** | Key-value non-sensitive settings (like URLs or log levels) injected into Pods so you don't hardcode them in your app. | A settings sheet taped to the wall |
+| **Secret** | Like a ConfigMap, but meant for sensitive values (DB passwords, API keys) — typically synced from AWS Secrets Manager. | A locked safe for passwords |
+| **Manifest (YAML)** | A text file written in YAML where you describe your Desired State (how many Pods, which image, CPU/RAM limits, probes). | The blueprint / work order you hand to Kubernetes |
+| **`kubectl`** | The command-line tool engineers run on their laptop or CI pipeline to talk to Kubernetes (`kubectl get pods`, `kubectl logs`). | The remote control for the cluster |
+| **Health Probes** | Automatic HTTP checks Kubernetes pings on your app (e.g., `/actuator/health`) to know if it started up, is ready for traffic, or froze. | Checking a patient's pulse |
+| **HPA (Autoscaler)** | *Horizontal Pod Autoscaler* — automatically adds more Pods when traffic/CPU spikes and removes them when traffic drops. | Opening extra checkout lanes during a rush |
+| **Amazon EKS** | *Elastic Kubernetes Service* — AWS's managed Kubernetes where AWS runs and maintains the Control Plane for you inside AWS. | Renting a fully staffed control tower instead of building one |
+
+---
+
 ## 1. Why Kubernetes Exists & Core Philosophy — ✅ Core BE
 
 Running 3 Docker containers on your laptop with `docker-compose` is easy. Running **500+ microservice containers across 50 servers** in production creates hard problems:
