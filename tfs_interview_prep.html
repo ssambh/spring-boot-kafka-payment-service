@@ -472,6 +472,14 @@
                     <strong>Cache Penetration:</strong> Requests repeatedly query non-existent IDs (<code>loanId=-999</code>), bypassing cache every time. <em>Fixes:</em> input validation (<code>@Valid</code>), caching short-TTL <code>NOT_FOUND</code> markers, or a Bloom Filter.<br>
                     <strong>Cache Avalanche:</strong> Thousands of keys expire at the exact same second or Redis dies completely. <em>Fixes:</em> jittered TTLs, Multi-AZ ElastiCache automatic failover, and a Spring <code>CacheErrorHandler</code> so Redis outages degrade gracefully to RDS instead of throwing HTTP 500.
                 </div></details>
+                <details class="qa-item"><summary>25d. What is Karate DSL and how is it used to automate microservices testing? <span class="priority high">High</span></summary><div class="answer-content">
+                    <strong>Karate</strong> is an open-source, JVM-based test automation framework that combines API testing, mocking, performance testing (with Gatling), and UI testing using Gherkin-style <code>.feature</code> files — <strong>without needing Cucumber step-definition glue code</strong>.<br><br>
+                    <strong>Why enterprises love it for microservices:</strong><br>
+                    1. <strong>Built-in JSON/Schema assertions:</strong> Fuzzy matchers like <code>#uuid</code>, <code>#number</code>, <code>#notnull</code>, and <code>match response == { ... }</code> validate entire API contracts cleanly.<br>
+                    2. <strong>Async / Event-Driven support:</strong> Built-in <code>retry until</code> polling waits for eventual consistency (e.g., POST payment → Kafka event → poll <code>loan-service</code> until balance updates) without flaky <code>Thread.sleep()</code>.<br>
+                    3. <strong>Java Interop:</strong> Can directly call Java helper classes inside a <code>.feature</code> file to query a database (JDBC), consume/verify Kafka topics (including DLQ), or generate auth tokens.<br>
+                    4. <strong>Parallel Execution &amp; Mocks:</strong> Runs tests in parallel via JUnit 5, generates HTML reports out of the box, and spins up lightweight mock servers (<code>karate-netty</code>) to isolate a single microservice from downstream dependencies.
+                </div></details>
                 
                 <!-- Senior/Advanced Level (26-30) -->
                 <details class="qa-item"><summary>26. Outbox Pattern? <span class="priority high">Senior</span></summary><div class="answer-content">Solves the "Dual Write" problem. Instead of saving to DB and sending a Kafka message (which can fail midway), you save the data AND an "Event" to a local DB `outbox` table in one ACID transaction. A background process (like Debezium) then reads the outbox and publishes to Kafka.</div></details>
